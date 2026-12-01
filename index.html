@@ -187,8 +187,58 @@
     /* Keep Boarding Pass QR Area Crisp White for Reliable Camera Scanning */
     html.dark #ticket-qrcode {
       background-color: #FFFFFF !important;
-      padding: 6px;
-      border-radius: 10px;
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    /* E-Ticket Boarding Pass Exact 2:3 Template Framing */
+    #boarding-pass-card {
+      aspect-ratio: 2 / 3;
+      background-color: #FFFFFF !important;
+      background-image: url('https://sanimgcdn.com/u/35b79c976a3f83310c65737ce8ef5d3c.png') !important;
+      background-size: 100% 100% !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
+      position: relative;
+      color: #0F172A !important;
+    }
+
+    html.dark #boarding-pass-card {
+      background-color: #FFFFFF !important;
+      background-image: url('https://sanimgcdn.com/u/35b79c976a3f83310c65737ce8ef5d3c.png') !important;
+      background-size: 100% 100% !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
+      color: #0F172A !important;
+    }
+
+    #boarding-pass-card .ticket-middle-safe-zone {
+      position: absolute;
+      top: 25.5%;
+      bottom: 24.5%;
+      left: 6.5%;
+      right: 6.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #0F172A !important;
+    }
+
+    #boarding-pass-card .text-navy {
+      color: #0F172A !important;
+    }
+
+    #boarding-pass-card .text-royal {
+      color: #1D4ED8 !important;
+    }
+
+    #boarding-pass-card .text-slate-700 {
+      color: #334155 !important;
+    }
+
+    #boarding-pass-card .text-slate-500,
+    #boarding-pass-card .text-slate-400 {
+      color: #64748B !important;
     }
 
     /* Tactile Spring Bounce on Seat Click */
@@ -555,86 +605,63 @@
           <p class="text-xs sm:text-sm text-slate-500">Simpan atau unduh E-Tiket di bawah ini untuk ditunjukkan saat absensi keberangkatan.</p>
         </div>
 
-        <!-- Boarding Pass Card -->
-        <div id="boarding-pass-card" class="print-only-area max-w-md mx-auto rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
-          <!-- Ticket Header -->
-          <div class="p-5 sm:p-6 pb-4 flex items-center justify-between gap-2 border-b border-slate-100">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center overflow-hidden">
-                <img src="https://sanimgcdn.com/u/791ae199bd7534805dd092fa7cdc309b.png" alt="Logo Transportasi SR TRANS Modern" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-                <i data-lucide="bus" class="w-4 h-4 hidden"></i>
-              </div>
-              <span class="font-display font-extrabold text-lg text-navy">SR Trans</span>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-royal text-white text-[10px] font-bold uppercase tracking-wider">E-Tiket Perjalanan</span>
-          </div>
-
-          <!-- Ticket Details -->
-          <div class="p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between">
+        <!-- Boarding Pass Card (Aligned to 2:3 White Middle Safe-Zone of Template) -->
+        <div id="boarding-pass-card" class="print-only-area w-full max-w-[420px] mx-auto rounded-3xl border border-slate-200 shadow-lg overflow-hidden select-none">
+          <!-- Middle Clean White Safe-Zone (Between E-TICKET Red Banner & Bottom Road/Footer) -->
+          <div class="ticket-middle-safe-zone">
+            <!-- Top Row: Booking Code & Seat Number -->
+            <div class="flex items-center justify-between pb-1.5 border-b border-slate-200/90">
               <div>
-                <span class="text-[11px] font-medium text-slate-400 block">Kode Booking</span>
-                <span id="ticket-code" class="font-display font-extrabold text-xl text-royal tracking-wide">SRT-0000</span>
+                <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-none">Kode Booking</span>
+                <span id="ticket-code" class="font-display font-extrabold text-base sm:text-lg text-royal tracking-wide leading-tight mt-0.5 block">SRT-0000</span>
               </div>
               <div class="text-right">
-                <span class="text-[11px] font-medium text-slate-400 block">Nomor Kursi</span>
-                <span id="ticket-seats" class="font-display font-extrabold text-xl text-navy">-</span>
+                <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-400 block leading-none">Nomor Kursi</span>
+                <span id="ticket-seats" class="font-display font-extrabold text-base sm:text-lg text-navy leading-tight mt-0.5 block">-</span>
               </div>
             </div>
 
-            <div class="space-y-2.5 pt-2 border-t border-slate-100 text-xs">
-              <div class="flex justify-between gap-4">
-                <span class="text-slate-400 shrink-0">Armada</span>
-                <span id="ticket-fleet" class="font-bold text-navy text-right">Travel 1 (Isuzu Elf Long)</span>
+            <!-- Middle Rows: Compact Passenger & Schedule Details -->
+            <div class="space-y-1 sm:space-y-1.5 text-[10px] sm:text-[11px] leading-snug my-auto py-1">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Armada</span>
+                <span id="ticket-fleet" class="font-bold text-navy text-right truncate">Travel 1 (Isuzu Elf Long)</span>
               </div>
-              <div class="flex justify-between gap-4">
-                <span class="text-slate-400 shrink-0">Rute</span>
-                <span id="ticket-route" class="font-semibold text-navy text-right">-</span>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Rute</span>
+                <span id="ticket-route" class="font-semibold text-navy text-right truncate">-</span>
               </div>
-              <div class="flex justify-between gap-4">
-                <span class="text-slate-400 shrink-0">Tanggal & Jam</span>
-                <span id="ticket-datetime" class="font-semibold text-navy text-right">-</span>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Jadwal</span>
+                <span id="ticket-datetime" class="font-semibold text-navy text-right truncate">-</span>
               </div>
-              <div class="flex justify-between gap-4">
-                <span class="text-slate-400 shrink-0">Nama Penumpang</span>
-                <span id="ticket-name" class="font-bold text-navy text-right">-</span>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Penumpang</span>
+                <span id="ticket-name" class="font-bold text-navy text-right truncate">-</span>
               </div>
-              <div class="flex justify-between gap-4">
-                <span class="text-slate-400 shrink-0">No. WhatsApp</span>
-                <span id="ticket-wa" class="font-medium text-slate-700 text-right">-</span>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">WhatsApp</span>
+                <span id="ticket-wa" class="font-medium text-slate-700 text-right truncate">-</span>
               </div>
-              <div class="flex justify-between gap-4">
-                <span class="text-slate-400 shrink-0">Titik Jemput</span>
-                <span id="ticket-pickup" class="font-semibold text-navy text-right">-</span>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Titik Jemput</span>
+                <span id="ticket-pickup" class="font-semibold text-navy text-right truncate max-w-[65%]">-</span>
               </div>
-              <div class="flex justify-between gap-4">
-                <span class="text-slate-400 shrink-0">Titik Antar</span>
-                <span id="ticket-dropoff" class="font-semibold text-royal text-right">-</span>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Titik Antar</span>
+                <span id="ticket-dropoff" class="font-semibold text-royal text-right truncate max-w-[65%]">-</span>
               </div>
             </div>
-          </div>
 
-          <!-- Dashed Tear Line with Side Cutouts -->
-          <div class="relative flex items-center justify-between">
-            <div class="w-5 h-5 rounded-full bg-surface border-r border-slate-200 -ml-2.5"></div>
-            <div class="flex-1 border-t-2 border-dashed border-slate-200 mx-1"></div>
-            <div class="w-5 h-5 rounded-full bg-surface border-l border-slate-200 -mr-2.5"></div>
-          </div>
-
-          <!-- QR Code & Status Section -->
-          <div class="p-5 sm:p-6 pt-4 flex flex-col items-center text-center space-y-3 bg-slate-50/50">
-            <span id="ticket-status-badge" class="px-4 py-1 rounded-lg bg-royal text-white text-xs font-bold uppercase tracking-wider">TERKONFIRMASI</span>
-
-            <div class="p-3 bg-white rounded-2xl border border-slate-200 shadow-2xs">
-              <div id="ticket-qrcode" class="flex items-center justify-center"></div>
-            </div>
-
-            <p class="text-[11px] text-slate-400 max-w-[240px]">Tunjukkan QR Code ini kepada panitia / koordinator armada untuk absensi naik.</p>
-            <div class="pt-1">
-              <a href="https://wa.me/6283872870200?text=Halo%20SR%20Trans%2C%20saya%20membutuhkan%20bantuan%20terkait%20E-Tiket%20perjalanan%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-all">
-                <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
-                <span>Kontak SR Trans: +62 838-7287-0200</span>
-              </a>
+            <!-- Bottom Row inside White Zone: Status + QR Code Side-by-Side -->
+            <div class="pt-1.5 border-t border-dashed border-slate-300 flex items-center justify-between gap-2.5">
+              <div class="flex-1 min-w-0 space-y-1 text-left">
+                <span id="ticket-status-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-royal text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">TERKONFIRMASI</span>
+                <p class="text-[9px] sm:text-[10px] text-slate-500 leading-tight">Pindai QR Code di samping saat absensi naik armada.</p>
+              </div>
+              <div class="p-1.5 bg-white rounded-xl border border-slate-200 shadow-2xs shrink-0">
+                <div id="ticket-qrcode" class="flex items-center justify-center"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -2144,8 +2171,8 @@
       if (typeof QRCode !== 'undefined') {
         new QRCode(qrContainer, {
           text: booking.booking_code,
-          width: 148,
-          height: 148,
+          width: 76,
+          height: 76,
           colorDark: '#0F172A',
           colorLight: '#FFFFFF',
           correctLevel: QRCode.CorrectLevel.H
@@ -2153,79 +2180,129 @@
       }
     }
 
-    function downloadTicketImage() {
+    async function downloadTicketImage() {
       const booking = state.lastGeneratedTicket;
       if (!booking) return;
       const fleet = state.schedules[booking.fleet_id] || DEFAULT_SCHEDULES.travel1;
       const seatsText = (booking.seat_numbers || []).map((s) => `Kursi ${s}`).join(', ');
       const vehicleLabel = fleet.vehicleType || (booking.fleet_id === 'helper' ? 'Mobil Kecil (Helper)' : 'Isuzu Elf Long');
 
+      // Exact 2:3 aspect ratio matching the 1024x1536 E-Ticket template
       const canvas = document.createElement('canvas');
-      canvas.width = 720;
-      canvas.height = 980;
+      canvas.width = 800;
+      canvas.height = 1200;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = '#0F172A';
-      ctx.fillRect(0, 0, canvas.width, 130);
+      // Draw full 2:3 template background intact
+      try {
+        const bgImg = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = 'https://sanimgcdn.com/u/35b79c976a3f83310c65737ce8ef5d3c.png';
+        });
+        ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+      } catch (e) {
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(0, 0, canvas.width, 280);
+      }
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 34px sans-serif';
-      ctx.fillText('SR Trans — E-Tiket Retreat', 48, 66);
-      ctx.fillStyle = '#93C5FD';
-      ctx.font = '20px sans-serif';
-      ctx.fillText(getFleetSubtitle(booking.fleet_id), 48, 102);
+      // Safe White Middle Zone: Y = 310 to Y = 895 (Between Red E-TICKET Banner & Road/Footer)
+      const leftX = 56;
+      const rightX = canvas.width - 56;
 
       ctx.fillStyle = '#64748B';
-      ctx.font = 'bold 18px sans-serif';
-      ctx.fillText('KODE BOOKING', 48, 190);
-      ctx.fillText('NOMOR KURSI', 440, 190);
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('KODE BOOKING', leftX, 336);
+      ctx.textAlign = 'right';
+      ctx.fillText('NOMOR KURSI', rightX, 336);
 
       ctx.fillStyle = '#1D4ED8';
-      ctx.font = 'bold 40px sans-serif';
-      ctx.fillText(booking.booking_code, 48, 236);
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(booking.booking_code, leftX, 374);
 
       ctx.fillStyle = '#0F172A';
-      ctx.fillText(seatsText, 440, 236);
+      ctx.textAlign = 'right';
+      ctx.fillText(seatsText, rightX, 374);
+
+      // Horizontal divider
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(leftX, 392);
+      ctx.lineTo(rightX, 392);
+      ctx.stroke();
 
       const rows = [
         ['Armada', `${fleet.name} (${vehicleLabel})`],
         ['Rute', fleet.route],
-        ['Tanggal & Jam', `${fleet.date} • ${fleet.time}`],
-        ['Nama Penumpang', booking.participant_name],
-        ['No. WhatsApp', booking.whatsapp],
+        ['Jadwal', `${fleet.date} • ${fleet.time}`],
+        ['Penumpang', booking.participant_name],
+        ['WhatsApp', booking.whatsapp],
         ['Titik Jemput', booking.pickup_point],
         ['Titik Antar', fleet.dropoff]
       ];
 
-      let y = 305;
+      let y = 428;
       rows.forEach(([label, val]) => {
-        ctx.strokeStyle = '#E2E8F0';
-        ctx.beginPath();
-        ctx.moveTo(48, y - 28);
-        ctx.lineTo(672, y - 28);
-        ctx.stroke();
-
         ctx.fillStyle = '#64748B';
-        ctx.font = '20px sans-serif';
-        ctx.fillText(label, 48, y);
+        ctx.font = '18px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, leftX, y);
 
-        ctx.fillStyle = '#0F172A';
-        ctx.font = 'bold 20px sans-serif';
-        ctx.fillText(String(val).slice(0, 36), 270, y);
-        y += 54;
+        ctx.fillStyle = label === 'Titik Antar' ? '#1D4ED8' : '#0F172A';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(val).slice(0, 42), rightX, y);
+        y += 42;
       });
 
+      // Dashed tear line above QR & Status row
+      ctx.save();
+      ctx.setLineDash([7, 7]);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.beginPath();
+      ctx.moveTo(leftX, 718);
+      ctx.lineTo(rightX, 718);
+      ctx.stroke();
+      ctx.restore();
+
+      // Status Pill on Left
+      const isCheckedIn = Boolean(booking.checked_in);
+      ctx.fillStyle = isCheckedIn ? '#059669' : '#1D4ED8';
+      ctx.beginPath();
+      ctx.roundRect(leftX, 742, 210, 34, 8);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(isCheckedIn ? 'SUDAH CHECK-IN' : 'TERKONFIRMASI', leftX + 105, 764);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '16px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Tunjukkan QR Code di samping', leftX, 804);
+      ctx.fillText('kepada panitia saat absensi naik.', leftX, 826);
+
+      // QR Code on Right (Inside Clean White Zone, Above Road)
       const qrImg = document.querySelector('#ticket-qrcode img') || document.querySelector('#ticket-qrcode canvas');
       if (qrImg) {
-        ctx.drawImage(qrImg, 250, 695, 220, 220);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(rightX - 144, 732, 144, 144, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.drawImage(qrImg, rightX - 134, 742, 124, 124);
       }
-      ctx.fillStyle = '#64748B';
-      ctx.font = '18px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Tunjukkan QR Code ini saat absensi keberangkatan', 360, 945);
 
       const link = document.createElement('a');
       link.download = `ETiket-${booking.booking_code}.png`;
