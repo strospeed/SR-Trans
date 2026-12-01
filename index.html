@@ -2160,10 +2160,10 @@
       const statusBadge = document.getElementById('ticket-status-badge');
       if (booking.checked_in) {
         statusBadge.textContent = 'SUDAH CHECK-IN / HADIR';
-        statusBadge.className = 'px-4 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider';
+        statusBadge.className = 'inline-block px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider';
       } else {
         statusBadge.textContent = 'TERKONFIRMASI';
-        statusBadge.className = 'px-4 py-1 rounded-lg bg-royal text-white text-xs font-bold uppercase tracking-wider';
+        statusBadge.className = 'inline-block px-2.5 py-0.5 rounded-md bg-royal text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider';
       }
 
       const qrContainer = document.getElementById('ticket-qrcode');
@@ -2171,12 +2171,55 @@
       if (typeof QRCode !== 'undefined') {
         new QRCode(qrContainer, {
           text: booking.booking_code,
-          width: 76,
-          height: 76,
+          width: 112,
+          height: 112,
           colorDark: '#0F172A',
           colorLight: '#FFFFFF',
           correctLevel: QRCode.CorrectLevel.H
         });
+      }
+    }
+
+    async function loadCorsSafeImage(url) {
+      // 1. Coba muat langsung dengan crossOrigin anonymous
+      try {
+        return await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now();
+        });
+      } catch (e1) {
+        // 2. Coba ambil via fetch blob untuk melewati cache non-CORS
+        try {
+          const resp = await fetch(url, { mode: 'cors' });
+          if (!resp.ok) throw new Error('Fetch failed');
+          const blob = await resp.blob();
+          const objUrl = URL.createObjectURL(blob);
+          return await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              URL.revokeObjectURL(objUrl);
+              resolve(img);
+            };
+            img.onerror = (err) => {
+              URL.revokeObjectURL(objUrl);
+              reject(err);
+            };
+            img.src = objUrl;
+          });
+        } catch (e2) {
+          // 3. Coba melalui proxy gambar CORS-enabled (wsrv.nl)
+          const proxiedUrl = `https://wsrv.nl/?url=${encodeURIComponent(url.replace(/^https?:\/\//, ''))}&output=png`;
+          return await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = proxiedUrl;
+          });
+        }
       }
     }
 
@@ -2196,19 +2239,26 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Draw full 2:3 template background intact
+      // Draw full 2:3 template background intact with CORS-safe loader
       try {
-        const bgImg = await new Promise((resolve, reject) => {
-          const img = new Image();
-          img.crossOrigin = 'anonymous';
-          img.onload = () => resolve(img);
-          img.onerror = reject;
-          img.src = 'https://sanimgcdn.com/u/35b79c976a3f83310c65737ce8ef5d3c.png';
-        });
+        const bgImg = await loadCorsSafeImage('https://sanimgcdn.com/u/35b79c976a3f83310c65737ce8ef5d3c.png');
         ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
       } catch (e) {
+        // Fallback header & footer branded SR Trans jika server gambar memblokir canvas
+        ctx.fillStyle = '#DC2626';
+        ctx.fillRect(0, 0, canvas.width, 260);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 40px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('SR TRANS • E-TICKET', 56, 130);
+        ctx.font = '20px sans-serif';
+        ctx.fillText('Travel Better, Go Further', 56, 170);
+
         ctx.fillStyle = '#0F172A';
-        ctx.fillRect(0, 0, canvas.width, 280);
+        ctx.fillRect(0, canvas.height - 160, canvas.width, 160);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 24px sans-serif';
+        ctx.fillText('Informasi & Pemesanan: +62 83872870200', 56, canvas.height - 72);
       }
 
       // Safe White Middle Zone: Y = 310 to Y = 895 (Between Red E-TICKET Banner & Road/Footer)
