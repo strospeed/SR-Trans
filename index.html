@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SR Trans — Reservasi Kursi Isuzu Elf Long (17 Kursi)</title>
   <!-- Favicon Chrome Tab & Window Icon -->
-  <link rel="icon" type="image/png" href="https://sanimgcdn.com/u/184f2418d212fa330c12ea9e109563ab.png" />
-  <link rel="shortcut icon" type="image/png" href="https://sanimgcdn.com/u/184f2418d212fa330c12ea9e109563ab.png" />
-  <link rel="apple-touch-icon" href="https://sanimgcdn.com/u/184f2418d212fa330c12ea9e109563ab.png" />
+  <link rel="icon" type="image/png" href="https://sanimgcdn.com/u/791ae199bd7534805dd092fa7cdc309b.png" />
+  <link rel="shortcut icon" type="image/png" href="https://sanimgcdn.com/u/791ae199bd7534805dd092fa7cdc309b.png" />
+  <link rel="apple-touch-icon" href="https://sanimgcdn.com/u/791ae199bd7534805dd092fa7cdc309b.png" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -46,7 +46,7 @@
   <style>
     body {
       background-color: #F8FAFC;
-      background-image: linear-gradient(rgba(248, 250, 252, 0.78), rgba(248, 250, 252, 0.84)), url('<img src="https://sanimgcdn.com/u/555d434c02af2e157ce0c8452ea92051.png" alt="Glossy SRTrans Racing Logo" loading="lazy" style="max-width:100%;height:auto;">');
+      background-image: linear-gradient(rgba(248, 250, 252, 0.78), rgba(248, 250, 252, 0.84)), url('https://sanimgcdn.com/u/555d434c02af2e157ce0c8452ea92051.png');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
@@ -59,7 +59,7 @@
     /* Dark Mode Global Overrides */
     html.dark body {
       background-color: #090D16;
-      background-image: linear-gradient(rgba(9, 13, 22, 0.82), rgba(9, 13, 22, 0.88)), url('https://sanimgcdn.com/u/097f71a10afe23d378cecc3ef856c383.png');
+      background-image: linear-gradient(rgba(9, 13, 22, 0.82), rgba(9, 13, 22, 0.88)), url('https://sanimgcdn.com/u/555d434c02af2e157ce0c8452ea92051.png');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
@@ -285,7 +285,7 @@
       <!-- Brand Identity (Secret 5-Tap Admin Trigger) -->
       <button onclick="handleBrandTap()" class="flex items-center gap-2.5 text-left group focus:outline-none">
         <div class="w-10 h-10 rounded-xl bg-royal text-white flex items-center justify-center shadow-sm group-active:scale-95 transition-transform overflow-hidden">
-          <img src="https://sanimgcdn.com/u/184f2418d212fa330c12ea9e109563ab.png" alt="Logo SR Trans" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <img src="https://sanimgcdn.com/u/791ae199bd7534805dd092fa7cdc309b.png" alt="Logo Transportasi SR TRANS Modern" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
           <i data-lucide="bus" class="w-5 h-5 hidden"></i>
         </div>
         <div>
@@ -441,7 +441,7 @@
             <div class="w-3/4 h-2 mx-auto mb-4 rounded-full bg-slate-200/90"></div>
 
             <!-- ROW 1: Front Cab (Populated dynamically for Elf Long vs Helper Car) -->
-            <div id="cabin-front-row" class="grid grid-cols-3 gap-2.5 pb-4 mb-4 border-b border-dashed border-slate-300 items-center">
+            <div id="cabin-front-row" class="grid grid-cols-3 gap-2.5 pb-4 mb-4 border-b border-dashed border-slate-300 items-stretch">
               <!-- Populated dynamically -->
             </div>
 
@@ -561,7 +561,7 @@
           <div class="p-5 sm:p-6 pb-4 flex items-center justify-between gap-2 border-b border-slate-100">
             <div class="flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center overflow-hidden">
-                <img src="https://sanimgcdn.com/u/184f2418d212fa330c12ea9e109563ab.png" alt="SR Trans" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <img src="https://sanimgcdn.com/u/791ae199bd7534805dd092fa7cdc309b.png" alt="Logo Transportasi SR TRANS Modern" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
                 <i data-lucide="bus" class="w-4 h-4 hidden"></i>
               </div>
               <span class="font-display font-extrabold text-lg text-navy">SR Trans</span>
@@ -1781,15 +1781,15 @@
      */
     function renderDriverSeatHtml() {
       return `
-        <div class="flex flex-col items-center justify-center h-[68px] rounded-2xl bg-slate-200/80 border border-slate-300 text-slate-600 select-none">
-          <svg class="w-7 h-7 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="w-full h-[68px] rounded-2xl bg-slate-200/80 border border-slate-300 text-slate-600 flex flex-col items-center justify-center px-1 select-none">
+          <svg class="w-6 h-6 text-navy shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <circle cx="12" cy="12" r="2.5"></circle>
             <path d="M12 3v6.5"></path>
             <path d="M4.2 16.5l5.6-3.2"></path>
             <path d="M19.8 16.5l-5.6-3.2"></path>
           </svg>
-          <span class="text-[11px] font-bold text-navy mt-1">Sopir</span>
+          <span class="text-[11px] font-bold text-navy mt-1 leading-none">Sopir</span>
         </div>
       `;
     }
@@ -1835,7 +1835,7 @@
 
       if (isHelper) {
         // Mobil Kecil Helper: 1 Kursi Depan Kiri (#1) + Sopir Kanan
-        frontRowEl.className = 'grid grid-cols-2 gap-3 pb-4 mb-4 border-b border-dashed border-slate-300 items-center';
+        frontRowEl.className = 'grid grid-cols-2 gap-3 pb-4 mb-4 border-b border-dashed border-slate-300 items-stretch';
         frontRowEl.innerHTML = `
           ${createSeatButtonHtml(1, bookedMap[1])}
           ${renderDriverSeatHtml()}
@@ -1857,8 +1857,8 @@
           </div>
         `;
       } else {
-        // Isuzu Elf Long: 2 Kursi Depan (#1, #2) + Sopir Kanan
-        frontRowEl.className = 'grid grid-cols-3 gap-2.5 pb-4 mb-4 border-b border-dashed border-slate-300 items-center';
+        // Isuzu Elf Long: 2 Kursi Depan Kiri (#1, #2) + Sopir di Kanan
+        frontRowEl.className = 'grid grid-cols-3 gap-2.5 pb-4 mb-4 border-b border-dashed border-slate-300 items-stretch';
         frontRowEl.innerHTML = `
           ${createSeatButtonHtml(1, bookedMap[1])}
           ${createSeatButtonHtml(2, bookedMap[2])}
