@@ -214,14 +214,18 @@
 
     #boarding-pass-card .ticket-middle-safe-zone {
       position: absolute;
-      top: 25.5%;
-      bottom: 24.5%;
-      left: 6.5%;
-      right: 6.5%;
+      top: 25.2%;
+      bottom: 24.2%;
+      left: 5%;
+      right: 5%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background-color: #FFFFFF !important;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       color: #0F172A !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     #boarding-pass-card .text-navy {
@@ -2256,14 +2260,16 @@
 
         ctx.fillStyle = '#0F172A';
         ctx.fillRect(0, canvas.height - 160, canvas.width, 160);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 24px sans-serif';
-        ctx.fillText('Informasi & Pemesanan: +62 83872870200', 56, canvas.height - 72);
       }
 
-      // Safe White Middle Zone: Y = 310 to Y = 895 (Between Red E-TICKET Banner & Road/Footer)
+      // Safe White Middle Zone: Y = 304 to Y = 906 (Clean White Panel so no underlying sample text shows through)
       const leftX = 56;
       const rightX = canvas.width - 56;
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(38, 304, canvas.width - 76, 602, 18);
+      ctx.fill();
 
       ctx.fillStyle = '#64748B';
       ctx.font = 'bold 16px sans-serif';
